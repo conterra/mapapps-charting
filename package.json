@@ -1,7 +1,7 @@
 {
     "name": "mapapps-charting",
-    "description": "test build",
-    "version": "0.0.1",
+    "version": "1.12.2-SNAPSHOT",
+    "private": true,
     "license": "Apache-2.0",
     "scripts": {
       "check-licenses": "tsx ./src/support/js/check-licenses.ts",
@@ -12,8 +12,10 @@
       "e2e-test:ui": "playwright test --ui"
     },
     "dependencies": {
+        "c3": "0.7.20"
+    },
+    "peerDependencies": {
         "@arcgis/core": "4.33.14",
-        "c3": "0.7.20",
         "vue": "2.7.16"
     },
     "devDependencies": {
@@ -48,5 +50,5 @@
         "vite": "7.3.5",
         "vue-template-compiler": "2.7.16"
     },
-    "packageManager": "pnpm@11.8.0"
+    "packageManager": "pnpm@11.28.9"
 }
