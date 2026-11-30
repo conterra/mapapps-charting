@@ -15,6 +15,7 @@
 ///
 
 import type Geometry from "@arcgis/core/geometry/Geometry";
+import type { ChartType, Primitive, XAxisType } from "c3";
 
 /** Arbitrary feature attributes keyed by field name. */
 export type FeatureAttributes = Record<string, any>;
@@ -54,14 +55,14 @@ export interface AxisDatePeriodFilter {
 
 /** Configuration of a single chart. */
 export interface ChartProperties {
-    type?: string;
+    type?: ChartType;
     groups?: string[][];
     showDataLabels?: boolean;
     width?: number;
     height?: number;
     padding?: Record<string, number>;
     rotatedAxis?: boolean;
-    axisType?: string;
+    axisType?: XAxisType;
     axisFormat?: string;
     axisParserFormat?: string;
     axisTickAdjusted?: boolean;
@@ -83,8 +84,11 @@ export interface ChartProperties {
     storeId?: string;
 }
 
+/** A single c3 data row or column: the series id (or "x") followed by its values. */
+export type ChartDataSeriesValues = [string, ...Primitive[]];
+
 /** Chart data in c3 form: an array of rows or columns. */
-export type ChartData = Array<Array<string | number | Date | null>>;
+export type ChartData = ChartDataSeriesValues[];
 
 /** Reference to an attribute used as charts title for a specific store. */
 export interface ChartsTitleReference {

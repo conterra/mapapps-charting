@@ -13,6 +13,7 @@
     },
     "dependencies": {
         "@arcgis/core": "4.33.14",
+        "c3": "0.7.20",
         "vue": "2.7.16"
     },
     "devDependencies": {
@@ -20,6 +21,7 @@
         "@conterra/mapapps-mocha-runner": "1.1.1",
         "@conterra/reactivity-core": "0.8.8",
         "@playwright/test": "^1.52.0",
+        "@types/c3": "0.7.11",
         "@types/chai": "4.3.20",
         "@types/license-checker": "^25.0.6",
         "@types/mocha": "10.0.10",
