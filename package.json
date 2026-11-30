@@ -1,6 +1,6 @@
 {
     "name": "mapapps-charting",
-    "version": "1.12.2-SNAPSHOT",
+    "version": "1.12.1",
     "private": true,
     "license": "Apache-2.0",
     "scripts": {
