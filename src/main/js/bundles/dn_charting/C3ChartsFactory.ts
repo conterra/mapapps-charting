@@ -92,8 +92,8 @@ export default class C3ChartsFactory {
         if (chartProperties.hideDecimalValues) {
             props.axis!.y = {
                 tick: {
-                    format: function (d: number): number | null {
-                        return (parseInt(`${d}`) === d) ? d : null;
+                    format: function (d: number | Date): string | number {
+                        return (parseInt(`${d}`) === d) ? d : "";
                     }
                 }
             };
@@ -108,7 +108,11 @@ export default class C3ChartsFactory {
             props.data.colors = colors;
         }
 
-        props.data[chartProperties.dataOrientation] = data;
+        if (chartProperties.dataOrientation === "columns") {
+            props.data.columns = data;
+        } else {
+            props.data.rows = data;
+        }
 
         return c3.generate(props);
     }

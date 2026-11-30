@@ -15,7 +15,7 @@
 ///
 
 import d_string from "dojo/string";
-import type { ChartAttributes, ChartData, ChartProperties } from "./api";
+import type { ChartAttributes, ChartData, ChartDataSeriesValues, ChartProperties } from "./api";
 
 export default class C3ChartsDataProvider {
 
@@ -32,7 +32,7 @@ export default class C3ChartsDataProvider {
 
     private getDefaultChartData(props: ChartProperties, attributes: ChartAttributes, res: ChartData): void {
         if (props.relatedData && props.headers && props.headers.length === 1) {
-            const array: Array<string | number | Date | null> = [d_string.substitute(props.title, attributes) || ""];
+            const array: ChartDataSeriesValues = [d_string.substitute(props.title, attributes) || ""];
             const relatedData = attributes.relatedData ?? [];
             const relatedDataObject = relatedData.find((r) => r.time.toString() === props.headers![0]);
             props.data?.forEach((data) => {
@@ -45,7 +45,7 @@ export default class C3ChartsDataProvider {
             });
             res.push(array);
         } else {
-            const array: Array<string | number | Date | null> = [d_string.substitute(props.title, attributes) || ""];
+            const array: ChartDataSeriesValues = [d_string.substitute(props.title, attributes) || ""];
             props.data?.forEach((data) => {
                 res[0].push(d_string.substitute(data.title, attributes) || "");
                 let value = attributes[data.attribute];
@@ -67,7 +67,7 @@ export default class C3ChartsDataProvider {
         if (props.relatedData) {
             res[0] = ["x"];
             props.dataSeries!.forEach((series, i) => {
-                const array: Array<string | number | Date | null> = [d_string.substitute(series.title, attributes) || ""];
+                const array: ChartDataSeriesValues = [d_string.substitute(series.title, attributes) || ""];
                 let relatedData = attributes.relatedData ?? [];
                 if (props.headers) {
                     // filter values
@@ -97,7 +97,7 @@ export default class C3ChartsDataProvider {
             });
         } else {
             props.dataSeries!.forEach((series) => {
-                const array: Array<string | number | Date | null> = [d_string.substitute(series.title, attributes) || ""];
+                const array: ChartDataSeriesValues = [d_string.substitute(series.title, attributes) || ""];
                 series.attributes!.forEach((attribute) => {
                     let value = attributes[attribute];
                     if (typeof value === "undefined") {
